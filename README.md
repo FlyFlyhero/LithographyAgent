@@ -137,10 +137,13 @@ The EHS checks in this system are computational screens. They do not replace ins
 
 ## License and patent
 
-- **Non-commercial use only.** This code and data may be used for academic research, teaching and personal study. Any commercial use, including use in commercial products or services, or use within companies for production or R&D, requires prior written permission from the authors.
-- **Patent pending.** The methods implemented in this repository are the subject of a pending patent application. Publishing this code does not grant any patent license.
+The code and data in this repository are licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE).
+
+- **Non-commercial use only.** Research, teaching, personal study, and use by educational institutions and public research organizations are permitted. Commercial use is not, including use in commercial products or services and production or R&D work inside companies.
+- **Patent pending.** The methods implemented here are the subject of a pending patent application. The license includes a patent license for non-commercial purposes only. Commercial use requires a separate license from the authors that covers both copyright and patents.
+- If you redistribute this code, keep the `LICENSE` file, including its `Required Notice:` lines.
 - For commercial licensing, contact the corresponding authors listed in the paper.
-- The paper itself is published under CC BY 4.0. That license covers the paper, not this code.
+- The paper (`doc/LithographyAgent.pdf`) is published under CC BY 4.0. That license covers the paper only.
 
 ## Citation
 
