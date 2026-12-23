@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai4s-sds"
+version = "0.1.0"
+description = "MCTS + LLM agents for photoresist developer solvent formulation search."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "deepagents",
+    "fastapi",
+    "graphviz",
+    "langchain",
+    "langchain-core",
+    "langchain-openai",
+    "langchain-postgres",
+    "langgraph",
+    "pandas",
+    "psycopg[binary]>=3.3.6",
+    "pydantic",
+    "python-dotenv",
+    "requests",
+    "sqlalchemy",
+    "torch",
+    "typing-extensions",
+    "uvicorn",
+]
+
+[project.optional-dependencies]
+# scripts/data_prep/: rebuilding the solvent tables from the raw Excel files
+data-prep = [
+    "openpyxl",
+    "rdkit",
+]
+dev = [
+    "httpx",
+    "pytest>=8",
+    "ruff",
+]
+
+[project.scripts]
+ai4s-sds = "ai4s_sds.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["ai4s_sds*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers --strict-config -q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]

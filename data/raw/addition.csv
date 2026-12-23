@@ -1,0 +1,65 @@
+name,smiles,vm,bp,family,anchor,fast,heavy
+5-甲基-2-己酮,CC(C)CCC(C)=O,126,144,ketone,1,0,0
+丙酮,CC(C)=O,74,56,ketone,0,1,0
+三氯甲烷,ClC(Cl)Cl,81,61,halogenated solvent,0,1,0
+异丙醚,CC(C)OC(C)C,113,69,ether,0,1,0
+溴苯,c1ccc(cc1)Br,102,156,aromatic halide,1,0,1
+乙醇,CCO,58,78,alcohol,0,1,0
+2-丁酮,CCC(C)=O,90,80,ketone,0,1,0
+苯甲酸丁酯,CCCCOC(=O)c1ccccc1,192,250,ester,1,0,1
+甲基正戊酮,CCCCCC(C)=O,143,151,ketone,1,0,1
+苯甲醚,COc1ccccc1,122,155,aromatic ether,1,0,1
+乙酸苄酯,CC(=O)OCc1ccccc1,150,206,ester,1,0,1
+1-2-二氯乙烷,ClCCCl,79,84,halogenated solvent,0,1,0
+二氯甲烷,ClCCl,64,40,halogenated solvent,0,1,0
+三氯乙烯,ClC=C(Cl)Cl,90,87,halogenated solvent,0,1,0
+乙酸乙酯,CCOC(C)=O,98,77,ester,0,1,0
+环己烷,C1CCCCC1,109,81,aliphatic hydrocarbon,0,1,0
+乙腈,CC#N,53,82,nitrile,0,1,0
+乙酸异丙酯,CC(C)OC(C)=O,117,89,ester,0,1,0
+甲醇,CO,41,65,alcohol,0,1,0
+乙酸正丁酯,CCCCOC(C)=O,132,126,ester,1,0,0
+甲基环己烷,CC1CCCCC1,126,101,aliphatic hydrocarbon,0,0,0
+4-甲基-2-戊酮,CC(C)CC(C)=O,117,117,ketone,0,0,0
+正庚烷,CCCCCCC,147,98,aliphatic hydrocarbon,0,0,0
+四氯乙烯,ClC(Cl)=C(Cl)Cl,103,121,halogenated solvent,1,0,0
+邻二甲苯,Cc1ccccc1C,123,144,aromatic hydrocarbon,1,0,0
+间二甲苯,Cc1cccc(C)c1,123,139,aromatic hydrocarbon,1,0,0
+异丙醇,CC(C)O,76,82,alcohol,0,1,0
+3-乙氧基丙酸乙酯,CCOCCC(=O)OCC,160,156,ester/glycol ether ester,1,0,1
+正丁醇,CCCCO,92,118,alcohol,0,0,0
+甲苯,Cc1ccccc1,106,111,aromatic hydrocarbon,0,0,0
+乙醚,CCOCC,105,35,ether,0,1,0
+1-3-丙二醇,OCCCO,73,214,diol,1,0,1
+N-N二乙基乙酰胺,CCN(CC)C(=O)C,131,185,amide,1,0,1
+2-戊酮,CCCC(C)=O,106,102,ketone,0,0,0
+四氢呋喃,C1CCOC1,81,66,cyclic ether,0,1,0
+苯甲醇,OCc1ccccc1,104,205,aromatic alcohol,1,0,1
+N-N二甲基甲酰胺,CN(C)C=O,77,153,amide,1,0,1
+1-4-二氧六环,C1COCCO1,86,101,cyclic ether,0,0,0
+1-4-丁内酯,O=C1CCCO1,86,204,lactone,1,0,1
+二丙酮醇,CC(C)(O)CC(C)=O,132,166,hydroxy ketone,1,0,1
+环己酮,O=C1CCCCC1,108,156,ketone,1,0,1
+2-甲基吡嗪,Cc1cnccn1,89,135,aza-aromatic,1,0,0
+N-甲基咪唑,Cn1ccnc1,82,198,heterocyclic amine,1,0,1
+乳酸乙酯,CCOC(=O)C(C)O,118,154,hydroxy ester,1,0,1
+1-4-丁二醇,OCCCCO,91,230,diol,1,0,1
+二乙醇胺,OCCNCCO,97,269,amino alcohol,1,0,1
+丙二醇甲醚,CC(O)COC,96,120,glycol ether,1,0,0
+二甲亚砜,CS(=O)C,71,189,sulfoxide,1,0,1
+异丁酸甲酯,COC(=O)C(C)C,115,80,ester,0,1,0
+γ-戊内酯,CC1CCC(=O)O1,101,207,lactone,1,0,1
+水,O,18,100,water,0,0,0
+苯甲酸乙酯,CCOC(=O)c1ccccc1,147,213,ester,1,0,1
+乙酸苯乙酯,CC(=O)OCCc1ccccc1,166,218,ester,1,0,1
+丙二醇甲醚醋酸酯,CC(=O)OCC(C)OC,145,146,glycol ether ester,1,0,0
+3-乙氧基丙酸甲酯,CCOCCC(=O)OC,146,145,ester/glycol ether ester,1,0,0
+二乙二醇二甲醚,COCCOCCOC,133,162,glycol ether,1,0,1
+乳酸正丙酯,CCCOC(=O)C(C)O,132,168,hydroxy ester,1,0,1
+乙酰丙酸甲酯,CC(=O)CCC(=O)OC,133,169,keto ester,1,0,1
+二丙二醇二甲醚,CC(OC)COC(C)COC,175,175,glycol ether,1,0,1
+乙二醇二乙酸酯,CC(=O)OCCOC(C)=O,146,190,diester,1,0,1
+2-甲基四氢呋喃,CC1CCCO1,96,80,cyclic ether,0,1,0
+乙二醇单丁醚,CCCCOCCO,132,171,glycol ether,1,0,1
+ε-己内酯,O=C1CCCCCCO1,128,238,lactone,1,0,1
+碳酸丙烯酯,C1COC(=O)OC1C,86,242,carbonate,1,0,1

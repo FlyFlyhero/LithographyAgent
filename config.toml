@@ -1,0 +1,114 @@
+# LithographyAgent runtime settings (non-secret). Secrets go in .env, see .env.example.
+# LithographyAgent 运行配置（非敏感项）。API Key 等敏感信息放在 .env，见 .env.example。
+# Relative paths are resolved against the directory of this file.
+# 相对路径均相对于本文件所在目录解析。
+
+[paths]
+solvent_data_dir = "data/solvents"   # solvent library CSVs / 溶剂数据库 CSV
+output_dir = "outputs"               # one sub-directory per run / 每次运行生成 outputs/<时间戳>/
+log_dir = "logs"
+
+[physics]
+# Physics engine service, started with `ai4s-sds engine`
+# 物理引擎服务地址，用 `ai4s-sds engine` 启动
+engine_url = "http://127.0.0.1:8000"
+audit_epochs = 1200
+
+# Hansen parameters of the target system. The generator prompt
+# (search/prompts/generator.py) describes the same system; update both together.
+# 目标体系的 Hansen 参数。生成器 Prompt（search/prompts/generator.py）中
+# 描述的是同一体系，修改这里时请同步修改 Prompt。
+[physics.target]     # S_pre, layer to dissolve / 显影层，需溶解
+dD = 18.27
+dP = 7.11
+dH = 8.20
+r0 = 6.28
+
+[physics.protect]    # S_post, layer to protect / 保护层，需排斥
+dD = 17.95
+dP = 11.47
+dH = 14.24
+safe_zone = 8.81
+
+[search]
+max_iterations = 10
+max_children_per_node = 3
+stop_on_solution = true      # set false for fixed-budget runs / 固定预算实验请设为 false
+graph_recursion_limit = 129
+agent_recursion_limit = 192
+use_subagents = false        # not used in the paper / 论文实验未启用
+
+[memory]
+# Non-empty namespace appends _<namespace> to the vector collection, to isolate experiments
+# 非空时向量库集合名追加 _<namespace>，用于隔离不同实验
+namespace = ""
+history_table = "experiment_history"
+collection = "agent_long_term_memory"
+experience_min_score = 8     # min review score to store an experience / 复盘得分 >= 此值才写入向量库
+recall_top_k = 3
+
+# ---------------------------------------------------------------------------
+# LLM providers: any OpenAI-compatible endpoint.
+# LLM 提供商：任意 OpenAI 兼容接口。
+#   api_key_env  : env var holding the key / 存放 Key 的环境变量名
+#   base_url     : fixed URL, or base_url_env to read it from an env var
+#                  固定地址；或用 base_url_env 从环境变量读取
+# ---------------------------------------------------------------------------
+[providers.gateway]
+api_key_env = "LLM_API_KEY"
+base_url_env = "LLM_BASE_URL"
+
+[providers.dashscope]
+api_key_env = "DASHSCOPE_API_KEY"
+base_url = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+
+# ---------------------------------------------------------------------------
+# Model per role. These are the settings of the last code version. The paper's
+# main experiments used GPT-5.1 for Generator and Critic (Critic at temperature 0);
+# see "Reproducing the paper protocol" in README.md.
+# 各角色使用的模型，为代码最后一版的设置。论文主实验中生成器和 Critic 均为
+# GPT-5.1（Critic 温度为 0），见 README 的“复现论文的实验流程”。
+# ---------------------------------------------------------------------------
+[models.generator]        # SolventTeam: proposes recipes / 生成候选配方
+provider = "gateway"
+model = "deepseek-v4-pro"
+temperature = 0.5
+
+[models.critic]           # Critic: scores recipes / 配方评分
+provider = "gateway"
+model = "gpt-5.1"
+temperature = 0.5
+
+[models.critic_fallback]  # plain-JSON scoring if tool calling fails / Critic 工具调用失败时的纯 JSON 评分
+provider = "gateway"
+model = "deepseek-v4-pro"
+temperature = 0.3
+
+[models.recaller]         # experience retrieval agent / 经验检索 Agent
+provider = "gateway"
+model = "gpt-6.1-sol"
+temperature = 0.5
+max_tokens = 8192
+extra_body = { enable_thinking = false }
+
+[models.reviewer]         # trajectory review / 轨迹复盘，提取经验
+provider = "gateway"
+model = "deepseek-v4.1-flash"
+temperature = 0.5
+
+[models.strategy]         # KnowledgeManager: global strategy plan / 生成全局策略书
+provider = "gateway"
+model = "deepseek-v4.1-flash"
+temperature = 0.5
+
+[models.subagent]         # only with search.use_subagents = true / 仅 use_subagents = true 时使用
+provider = "gateway"
+model = "gpt-6.1-sol"
+temperature = 0.5
+max_tokens = 8192
+extra_body = { enable_thinking = false }
+
+[embedding]
+provider = "dashscope"
+model = "text-embedding-v4"
+dimensions = 1536         # must match the pgvector index / 与 pgvector 索引维度一致，已有数据库时不要改
